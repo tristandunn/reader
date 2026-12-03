@@ -48,6 +48,8 @@ class ArticleBlocks
   def context_for(name)
     if name.match?(HEADING)
       :h
+    elsif quoted_item?(name)
+      :quote_li
     elsif CONTAINERS.include?(name)
       @context
     else
@@ -135,6 +137,14 @@ class ArticleBlocks
   # @return [void]
   def pre(node)
     emit(:pre, "<span insert_hyphens='false'>#{Text.escape(node.text.strip)}</span>")
+  end
+
+  # Return whether a tag is a list item inside a quote.
+  #
+  # @param name [String] The name of the tag.
+  # @return [Boolean] Whether the tag is `li` and the current block is quoted.
+  def quoted_item?(name)
+    name == "li" && BlockRuns::QUOTED.key?(@context)
   end
 
   # Emit a table block, which is laid out as a grid later.

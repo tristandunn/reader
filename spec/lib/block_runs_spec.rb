@@ -3,7 +3,13 @@
 RSpec.describe BlockRuns do
   describe ".combine" do
     it "combines a run of quotes into one quote" do
-      expect(described_class.combine([[:quote, "a"], [:quote, "b"]])).to eq([:quote, %w(a b)])
+      expect(described_class.combine([[:quote, "a"], [:quote, "b"]])).to eq([:quote, [[:p, "a"], [:p, "b"]]])
+    end
+
+    it "combines quoted list items into a list inside the quote" do
+      blocks = [[:quote, "a"], [:quote_li, "b"], [:quote_li, "c"]]
+
+      expect(described_class.combine(blocks)).to eq([:quote, [[:p, "a"], [:list, %w(b c)]]])
     end
 
     it "combines a run of list items into a list" do
@@ -19,7 +25,7 @@ RSpec.describe BlockRuns do
     it "merges consecutive quotes but not ones split by a paragraph" do
       blocks = [[:quote, "a"], [:quote, "b"], [:p, "c"], [:quote, "d"]]
 
-      expect(described_class.merge(blocks)).to eq([[:quote, %w(a b)], [:p, "c"], [:quote, ["d"]]])
+      expect(described_class.merge(blocks)).to eq([[:quote, [[:p, "a"], [:p, "b"]]], [:p, "c"], [:quote, [[:p, "d"]]]])
     end
 
     it "keeps consecutive paragraphs separate" do
@@ -30,6 +36,10 @@ RSpec.describe BlockRuns do
   describe ".mergeable?" do
     it "is true for two quotes" do
       expect(described_class.mergeable?([:quote, "a"], [:quote, "b"])).to be(true)
+    end
+
+    it "is true for a quote and a quoted list item" do
+      expect(described_class.mergeable?([:quote, "a"], [:quote_li, "b"])).to be(true)
     end
 
     it "is false for two paragraphs" do

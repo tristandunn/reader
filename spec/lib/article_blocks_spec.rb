@@ -150,7 +150,31 @@ RSpec.describe ArticleBlocks do
       let(:html) { "<blockquote><p>One</p><p>Two</p></blockquote>" }
 
       it "merges the paragraphs" do
-        expect(blocks).to eq([[:quote, %w(One Two)]])
+        expect(blocks).to eq([[:quote, [[:p, "One"], [:p, "Two"]]]])
+      end
+    end
+
+    context "with a list in a blockquote" do
+      let(:html) { "<blockquote><p>One</p><ul><li>Two</li><li><p>Three</p></li></ul><p>Four</p></blockquote>" }
+
+      it "keeps the list inside the quote" do
+        expect(blocks).to eq([[:quote, [[:p, "One"], [:list, %w(Two Three)], [:p, "Four"]]]])
+      end
+    end
+
+    context "with a nested list in a blockquote" do
+      let(:html) { "<blockquote><ul><li>One<ul><li>Two</li></ul></li></ul></blockquote>" }
+
+      it "keeps every item inside the quote" do
+        expect(blocks).to eq([[:quote, [[:list, %w(One Two)]]]])
+      end
+    end
+
+    context "with a list after a blockquote" do
+      let(:html) { "<blockquote><p>One</p></blockquote><ul><li>Two</li></ul>" }
+
+      it "keeps the list outside the quote" do
+        expect(blocks).to eq([[:quote, [[:p, "One"]]], [:list, ["Two"]]])
       end
     end
 

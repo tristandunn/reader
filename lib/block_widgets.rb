@@ -98,12 +98,12 @@ class BlockWidgets
     box(:horizontal, 10, [bullet, body_label(markup, "body-p")])
   end
 
-  # Build paragraphs with a bar down the left edge.
+  # Build paragraphs and lists with a bar down the left edge.
   #
-  # @param paragraphs [Array<String>] The markup of each paragraph.
+  # @param blocks [Array<Array>] The blocks inside the quote, each a kind followed by its markup.
   # @return [Gtk::Box] The quote.
-  def quote(paragraphs)
-    box(:vertical, 14, paragraphs.map { |paragraph| body_label(paragraph, "body-p") }, css: "body-quote")
+  def quote(blocks)
+    box(:vertical, 14, blocks.map { |kind, markup| widget(kind, markup) }, css: "body-quote")
   end
 
   # Build a grid of cells, with the first row as the header.
