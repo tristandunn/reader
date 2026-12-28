@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
-ruby   "4.0.10"
+ruby   "4.1.0"
 source "https://rubygems.org"
 
 gem "base64",   "0.3.0"
-gem "fiddle",   "1.1.8"
+gem "fiddle",   "1.1.9"
 gem "gtk4",     "4.4.0"
-gem "nokogiri", "1.19.7", require: false
+gem "nokogiri", "1.20.0", require: false
 
 group :development, :test do
   gem "rspec-core",         "3.13.7"
@@ -26,6 +26,6 @@ group :development do
 end
 
 group :test do
-  gem "simplecov",         "1.3.2", require: false
+  gem "simplecov",         "1.4.0", require: false
   gem "simplecov-console", "0.9.5", require: false
 end
